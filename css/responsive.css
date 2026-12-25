@@ -1,0 +1,34 @@
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  h1 { font-size: 1.7rem; }
+  .topbar { justify-content: center; padding: 10px; }
+  main { padding: 14px 16px 40px; }
+  .card { padding: 16px; }
+
+  .hero { flex-direction: column; text-align: center; gap: 12px; }
+  .badges { justify-content: center; }
+  .day-card { flex-direction: column; text-align: center; }
+  .play-row { grid-template-columns: 1fr; }
+  .table-grid { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; }
+
+  .hud { flex-wrap: wrap; }
+  .meter { order: 5; flex-basis: 100%; }
+  .question { font-size: 3.2rem; }
+  .option { font-size: 1.8rem; padding: 18px 8px; }
+
+  .stat-row { gap: 8px; }
+  .stat strong { font-size: 1.8rem; }
+  .stat span { font-size: 0.85rem; }
+  .sheet { padding: 16px; }
+  .sheet ol { columns: 2; column-gap: 28px; }
+}
+
+/* ===== Printing: only the worksheet, in black and white ===== */
+@media print {
+  .topbar, .no-print { display: none !important; }
+  body { background: #fff; color: #000; min-height: 0; font-size: 13pt; }
+  main { max-width: none; padding: 0; }
+  .sheet { box-shadow: none; border-radius: 0; padding: 0; }
+  .sheet ol { columns: 3; }
+}

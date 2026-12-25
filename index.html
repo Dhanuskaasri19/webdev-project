@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiplication Table Trainer</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <a class="logo" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="34" height="34">Table Trainer</a>
+    <nav>
+      <a href="index.html" aria-current="page">Play</a>
+      <a href="pages/progress.html">Progress</a>
+      <a href="pages/worksheet.html">Worksheet</a>
+      <button type="button" id="soundBtn" class="sound-btn"></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== SCREEN 1: HOME ========== -->
+    <section id="home">
+      <div class="hero">
+        <div class="dotty" aria-hidden="true"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div>
+        <div>
+          <h1>Let's learn tables!</h1>
+          <p>Hi, I'm Dotty. Pick your tables and press play.</p>
+          <ul class="badges">
+            <li>🔥 <strong id="homeStreak">0</strong> day streak</li>
+            <li>✅ <strong id="homeToday">0</strong> answered today</li>
+            <li>🏆 <strong id="homeBest">0</strong> best speed score</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card day-card">
+        <div>
+          <p class="small">⭐ Table of the day</p>
+          <h2 id="dayTitle">Table of 2</h2>
+          <p id="dayLine" class="day-line"></p>
+        </div>
+        <button type="button" id="dayBtn" class="btn btn-sun">Practise it</button>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">1</span> Choose your tables</h2>
+        <div class="quick">
+          <button type="button" class="chip" data-range="2-5">Easy 2–5</button>
+          <button type="button" class="chip" data-range="6-10">Middle 6–10</button>
+          <button type="button" class="chip" data-range="11-20">Big 11–20</button>
+          <button type="button" class="chip" data-range="none">Clear</button>
+        </div>
+        <div id="tableGrid" class="table-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">2</span> How will you answer?</h2>
+        <div class="segmented" role="group" aria-label="Answer style for practice">
+          <button type="button" data-answer="choose" aria-pressed="true">👆 Pick from 4</button>
+          <button type="button" data-answer="type" aria-pressed="false">⌨️ Type it</button>
+        </div>
+      </div>
+
+      <p id="pickWarning" class="warning" role="alert" hidden>Choose at least one table first.</p>
+
+      <div class="play-row">
+        <button type="button" id="practiceBtn" class="play play-practice">
+          <span class="play-icon">🎯</span>
+          <strong>Practice</strong>
+          <span>10 questions, picture help</span>
+        </button>
+        <button type="button" id="speedBtn" class="play play-speed">
+          <span class="play-icon">⚡</span>
+          <strong>Speed round</strong>
+          <span>60 seconds, build a combo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN 2: DRILL ========== -->
+    <section id="drill" hidden>
+      <div class="hud">
+        <button type="button" id="quitBtn" class="chip">✕ Stop</button>
+        <div class="meter"><div id="meterFill"></div></div>
+        <span id="meterLabel" class="pill"></span>
+        <span class="pill">⭐ <span id="score">0</span></span>
+        <span id="combo" class="pill combo" hidden></span>
+      </div>
+
+      <div class="card question-card" id="questionCard">
+        <p id="question" class="question"></p>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+      </div>
+
+      <div id="options" class="options"></div>
+
+      <form id="typeForm" class="type-form" autocomplete="off" hidden>
+        <input id="typeInput" type="text" inputmode="numeric" maxlength="3" aria-label="Your answer" placeholder="?">
+        <button type="submit" class="btn btn-teal">Check</button>
+      </form>
+
+      <div id="help" class="card help" hidden>
+        <h2 id="helpTitle"></h2>
+        <p>Tap each group to count along.</p>
+        <div id="picture" class="picture"></div>
+        <div class="row">
+          <button type="button" id="countBtn" class="btn btn-ghost">Count for me</button>
+          <button type="button" id="retryBtn" class="btn btn-sun">Try it again</button>
+          <button type="button" id="skipBtn" class="btn btn-ghost">Next question</button>
+        </div>
+      </div>
+      <p class="hint">Tip: press keys 1 to 4 to pick an answer.</p>
+    </section>
+
+    <!-- ========== SCREEN 3: RESULTS ========== -->
+    <section id="results" hidden>
+      <div class="card results-card">
+        <div id="stars" class="stars"></div>
+        <h1 id="resultTitle"></h1>
+        <p id="resultText"></p>
+        <div id="resultStats" class="stat-row"></div>
+        <div id="missedBox">
+          <h2>Let's look at these again</h2>
+          <ul id="missedList" class="missed"></ul>
+        </div>
+        <div class="row">
+          <button type="button" id="replayBtn" class="btn btn-sun">Replay missed</button>
+          <button type="button" id="againBtn" class="btn btn-teal">Play again</button>
+          <button type="button" id="homeBtn" class="btn btn-ghost">Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/questions.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

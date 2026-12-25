@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Progress | Table Trainer</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="progress">
+  <header class="topbar">
+    <a class="logo" href="../index.html"><img src="../assets/icons/favicon.svg" alt="" width="34" height="34">Table Trainer</a>
+    <nav>
+      <a href="../index.html">Play</a>
+      <a href="progress.html" aria-current="page">Progress</a>
+      <a href="worksheet.html">Worksheet</a>
+      <button type="button" id="soundBtn" class="sound-btn"></button>
+    </nav>
+  </header>
+
+  <main>
+    <h1>📈 My progress</h1>
+
+    <div class="stat-row">
+      <div class="stat stat-coral"><strong id="pToday">0</strong><span>answered today</span></div>
+      <div class="stat stat-sun"><strong id="pStreak">0</strong><span>day streak</span></div>
+      <div class="stat stat-grape"><strong id="pBest">0</strong><span>best speed score</span></div>
+    </div>
+
+    <div class="card">
+      <h2>My table garden</h2>
+      <p>Tap a table to practise it. The colour shows how often you got it right.</p>
+      <ul class="legend">
+        <li><span class="swatch level-none"></span>Not tried</li>
+        <li><span class="swatch level-low"></span>Keep going (below 60%)</li>
+        <li><span class="swatch level-mid"></span>Growing (60–84%)</li>
+        <li><span class="swatch level-high"></span>Blooming (85% or more)</li>
+      </ul>
+      <div id="progressGrid" class="progress-grid"></div>
+    </div>
+
+    <button type="button" id="resetBtn" class="btn btn-ghost">Clear my progress</button>
+  </main>
+
+  <script src="../js/questions.js"></script>
+  <script src="../js/ui.js"></script>
+</body>
+</html>
