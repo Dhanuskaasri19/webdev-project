@@ -21,7 +21,7 @@ let game = null;             // everything about the round being played
 // ---------- Screens ----------
 function showScreen(name) {
   ["home", "drill", "results"].forEach((id) => { $(`#${id}`).hidden = id !== name; });
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function showHome() {
@@ -36,6 +36,7 @@ function showHome() {
 function startGame(mode, questions) {
   if (!questions && selected.size === 0) {
     $("#pickWarning").hidden = false;
+    $("#pickWarning").scrollIntoView({ block: "center" });
     return;
   }
   $("#pickWarning").hidden = true;
@@ -59,6 +60,7 @@ function startGame(mode, questions) {
   };
 
   $("#score").textContent = 0;
+  $("#meterFill").style.width = "0";
   $("#combo").hidden = true;
   showScreen("drill");
 
@@ -67,7 +69,7 @@ function startGame(mode, questions) {
     const tick = () => {
       const left = Math.max(0, endTime - Date.now());
       $("#meterFill").style.width = `${(left / (SPEED_SECONDS * 1000)) * 100}%`;
-      $("#meterLabel").textContent = `⏱ ${Math.ceil(left / 1000)}s`;
+      $("#meterLabel").textContent = `${Math.ceil(left / 1000)}s left`;
       if (left === 0) finishGame();
     };
     game.clock = setInterval(tick, 200);
@@ -99,8 +101,10 @@ function showQuestion() {
   }
 
   $("#question").textContent = `${q.table} × ${q.times} = ?`;
-  $("#feedback").textContent = game.retrying ? "Your turn again!" : "";
-  $("#feedback").className = "feedback";
+  $("#feedback").textContent = game.retrying ? "Your turn again!" : "You can do it!";
+  $("#feedback").className = "bubble feedback";
+  setMood($("#buddy"), "idle");
+  window.scrollTo({ top: 0, behavior: "instant" });
   $("#questionCard").className = "card question-card";
   $("#help").hidden = true;
   $("#options").hidden = typing;
@@ -153,7 +157,8 @@ function answer(value, button) {
   $("#typeInput").disabled = true;
 
   $("#questionCard").classList.add(isRight ? "correct" : "wrong");
-  $("#feedback").className = `feedback ${isRight ? "good" : "bad"}`;
+  $("#feedback").className = `bubble feedback ${isRight ? "good" : "bad"}`;
+  setMood($("#buddy"), isRight ? "cheer" : "try");
   Sound.play(isRight ? "good" : "bad");
 
   if (isRight) whenRight(q);
@@ -181,7 +186,7 @@ function whenWrong(q) {
   showCombo();
 
   if (game.mode === "speed") {
-    $("#feedback").textContent = `It is ${q.answer}`;
+    $("#feedback").textContent = `Nearly! It is ${q.answer}`;
     later(nextQuestion, 900);
     return;
   }
@@ -192,7 +197,7 @@ function whenWrong(q) {
 function showCombo() {
   const combo = $("#combo");
   combo.hidden = game.combo < 2;
-  combo.textContent = `🔥 ${game.combo} in a row`;
+  combo.textContent = `${game.combo} in a row`;
 }
 
 function nextQuestion() {
@@ -259,13 +264,13 @@ function finishGame() {
 
   $("#stars").innerHTML = [1, 2, 3].map((n) => `<span class="${n <= stars ? "on" : ""}">★</span>`).join("");
   $("#stars").setAttribute("aria-label", `${stars} out of 3 stars`);
-  $("#resultTitle").textContent = newBest ? "New best score! 🏆"
+  $("#resultTitle").textContent = newBest ? "New best score!"
     : ["Keep practising!", "Good start!", "Great work!", "Amazing!"][stars];
   $("#resultText").textContent = `You got ${right} of ${answered} right on the first try.`;
   $("#resultStats").innerHTML = `
-    <div class="stat stat-sun"><strong>${score}</strong><span>points</span></div>
-    <div class="stat stat-grape"><strong>${percent}%</strong><span>correct</span></div>
-    <div class="stat stat-coral"><strong>${bestCombo}</strong><span>best combo</span></div>`;
+    <div class="stat stat-butter"><strong>${score}</strong><span>points</span></div>
+    <div class="stat stat-lilac"><strong>${percent}%</strong><span>correct</span></div>
+    <div class="stat stat-peach"><strong>${bestCombo}</strong><span>best combo</span></div>`;
 
   const unique = [...new Map(missed.map((q) => [`${q.table}x${q.times}`, q])).values()];
   $("#missedBox").hidden = unique.length === 0;
@@ -281,6 +286,7 @@ function finishGame() {
   };
 
   showScreen("results");
+  setMood($("#resultBuddy"), stars >= 2 || newBest ? "cheer" : "try");
   if (stars >= 2 || newBest) {
     confetti(80);
     Sound.play("win");
@@ -289,13 +295,36 @@ function finishGame() {
 
 // ---------- Home screen buttons ----------
 function drawTables() {
-  makeTableButtons($("#tableGrid"), selected, () => { $("#pickWarning").hidden = true; });
+  makeTableButtons($("#tableGrid"), selected, showPicked);
+  showPicked();
+}
+
+// Keeps the summary line, level cards and bottom bar in step with the choice
+function showPicked() {
+  const list = [...selected].sort((x, y) => x - y);
+  if (list.length) $("#pickWarning").hidden = true;
+  $("#pickedText").textContent = list.length ? `Chosen: ${list.join(", ")}` : "No tables chosen yet.";
+  $("#dock").hidden = list.length === 0;
+  $("#dockText").textContent = list.length === 1 ? `Table of ${list[0]}` : `${list.length} tables`;
+
+  document.querySelectorAll(".level").forEach((card) => {
+    const [from, to] = card.dataset.range.split("-").map(Number);
+    const exact = list.length === to - from + 1 && list[0] === from && list[list.length - 1] === to;
+    card.setAttribute("aria-pressed", exact);
+  });
+}
+
+function practiseTable(table) {
+  selected.clear();
+  selected.add(table);
+  drawTables();
+  startGame("practice");
 }
 
 function setUpHome() {
   // A link like index.html?table=7 (from the Progress page) pre-selects that table
   const fromLink = Number(new URLSearchParams(location.search).get("table"));
-  selected.add(Questions.ALL_TABLES.includes(fromLink) ? fromLink : 2);
+  if (Questions.ALL_TABLES.includes(fromLink)) selected.add(fromLink);
   drawTables();
 
   document.querySelectorAll("[data-range]").forEach((button) => {
@@ -321,15 +350,12 @@ function setUpHome() {
   const today = Questions.tableOfDay();
   $("#dayTitle").textContent = `Table of ${today}`;
   $("#dayLine").textContent = [1, 2, 3, 4, 5].map((n) => today * n).join(", ") + " …";
-  $("#dayBtn").addEventListener("click", () => {
-    selected.clear();
-    selected.add(today);
-    drawTables();
-    startGame("practice");
-  });
+  $("#dayBtn").addEventListener("click", () => practiseTable(today));
 
   $("#practiceBtn").addEventListener("click", () => startGame("practice"));
   $("#speedBtn").addEventListener("click", () => startGame("speed"));
+  $("#dockPractice").addEventListener("click", () => startGame("practice"));
+  $("#dockSpeed").addEventListener("click", () => startGame("speed"));
 }
 
 // ---------- Drill screen buttons and keyboard ----------

@@ -1,34 +1,72 @@
-/* ===== Phones ===== */
-@media (max-width: 600px) {
-  body { font-size: 1rem; }
-  h1 { font-size: 1.7rem; }
-  .topbar { justify-content: center; padding: 10px; }
-  main { padding: 14px 16px 40px; }
-  .card { padding: 16px; }
-
-  .hero { flex-direction: column; text-align: center; gap: 12px; }
-  .badges { justify-content: center; }
-  .day-card { flex-direction: column; text-align: center; }
-  .play-row { grid-template-columns: 1fr; }
-  .table-grid { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; }
-
-  .hud { flex-wrap: wrap; }
-  .meter { order: 5; flex-basis: 100%; }
-  .question { font-size: 3.2rem; }
-  .option { font-size: 1.8rem; padding: 18px 8px; }
-
-  .stat-row { gap: 8px; }
-  .stat strong { font-size: 1.8rem; }
-  .stat span { font-size: 0.85rem; }
-  .sheet { padding: 16px; }
-  .sheet ol { columns: 2; column-gap: 28px; }
+/* ===== Tablets and small laptops ===== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .bento { grid-template-columns: 1fr; }
+  .tile-card { min-height: 220px; }
+  .band .table-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 }
 
-/* ===== Printing: only the worksheet, in black and white ===== */
+/* ===== Menu moves to its own line, four equal buttons ===== */
+@media (max-width: 860px) {
+  .topbar { flex-wrap: wrap; padding: 10px 12px 14px; }
+  .topbar nav { order: 3; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .topbar nav a { padding: 2px; font-size: 1rem; }
+}
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  .topbar nav { gap: 6px; }
+  .topbar nav a { font-size: 0.9rem; }
+  /* The menu scrolls away so it does not cover a small screen */
+  .topbar { position: static; }
+  main { padding: 20px 14px 48px; }
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .stage { padding: 12px 14px 40px; }
+  .card { padding: 18px; }
+  .hello .mascot { width: 80px; height: 80px; }
+  .hero-foot { justify-content: center; }
+  .stats { width: 100%; }
+  .stats div { flex: 1; min-width: 0; }
+  .band { scroll-margin-top: 0; }
+  .levels { gap: 10px; }
+  .level { padding: 10px 4px; }
+  .level-range { font-size: 1.6rem; padding: 0 9px; }
+  .level strong { font-size: 1.05rem; }
+  .level > span:last-child { display: none; }
+  .hills { height: 100px; }
+  .dock { left: 10px; right: 10px; bottom: 10px; transform: none; justify-content: flex-end; gap: 8px; padding-left: 14px; }
+  .dock span { margin-right: auto; }
+  .dock .btn { padding: 2px 12px; }
+
+  .hud { flex-wrap: wrap; gap: 8px; }
+  .meter { order: 5; flex-basis: 100%; }
+  .buddy .mascot { width: 76px; height: 76px; }
+  .buddy .bubble { font-size: 1.05rem; }
+  .option { font-size: 2.2rem; padding: 12px 8px; }
+  .option.right::after, .option.chosen-wrong::after { right: 8px; }
+
+  .stat-row { gap: 8px; }
+  .stat strong { font-size: 2rem; }
+  .sheet { padding: 16px; }
+  .sheet ol { columns: 2; column-gap: 28px; }
+
+  .table-list { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+  .times-card { padding: 7px; }
+  .times-card h2 { font-size: 1.15rem; }
+}
+
+/* ===== Printing: only the worksheet or tables ===== */
 @media print {
   .topbar, .no-print { display: none !important; }
-  body { background: #fff; color: #000; min-height: 0; font-size: 13pt; }
+  .times-card li.extra { display: list-item; }
+  body { background: #fff; color: #000; min-height: 0; font-size: 12pt; }
   main { max-width: none; padding: 0; }
-  .sheet { box-shadow: none; border-radius: 0; padding: 0; }
+  .sheet { border: 0; padding: 0; }
   .sheet ol { columns: 3; }
+
+  .table-list { grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 10pt; }
+  .times-card { box-shadow: none; border: 1px solid #999; border-radius: 6px; padding: 6px; break-inside: avoid; }
+  .times-card h2 { font-size: 13pt; margin-bottom: 4px; padding: 0; border: 0; }
+  .hide-answers .ans:not(.shown)::after { content: "____"; font-size: 10pt; }
 }

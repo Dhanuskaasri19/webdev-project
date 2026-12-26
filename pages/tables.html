@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Tables | Table Trainer</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="tables">
+  <header class="topbar">
+    <a class="logo" href="../index.html"><img src="../assets/icons/favicon.svg" alt="" width="32" height="32">Table Trainer</a>
+    <nav>
+      <a href="../index.html">Play</a>
+      <a href="tables.html" aria-current="page">Tables</a>
+      <a href="progress.html">Progress</a>
+      <a href="worksheet.html">Worksheet</a>
+    </nav>
+    <button type="button" id="soundBtn" class="sound-btn"></button>
+  </header>
+
+  <main>
+    <div class="no-print">
+      <h1>All the <em>times tables</em></h1>
+      <div class="card">
+        <p>See all the tables, or tap a number to see just one.</p>
+        <div id="tablePicker" class="quick"></div>
+        <div class="row">
+          <button type="button" id="hideBtn" class="btn btn-butter" aria-pressed="false">Hide answers</button>
+          <button type="button" id="tablesPrint" class="btn btn-dark">Print</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tableList" class="table-list"></div>
+  </main>
+
+  <script src="../js/questions.js"></script>
+  <script src="../js/ui.js"></script>
+</body>
+</html>

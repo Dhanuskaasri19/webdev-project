@@ -10,37 +10,43 @@
 </head>
 <body data-page="progress">
   <header class="topbar">
-    <a class="logo" href="../index.html"><img src="../assets/icons/favicon.svg" alt="" width="34" height="34">Table Trainer</a>
+    <a class="logo" href="../index.html"><img src="../assets/icons/favicon.svg" alt="" width="32" height="32">Table Trainer</a>
     <nav>
       <a href="../index.html">Play</a>
+      <a href="tables.html">Tables</a>
       <a href="progress.html" aria-current="page">Progress</a>
       <a href="worksheet.html">Worksheet</a>
-      <button type="button" id="soundBtn" class="sound-btn"></button>
     </nav>
+    <button type="button" id="soundBtn" class="sound-btn"></button>
   </header>
 
   <main>
-    <h1>📈 My progress</h1>
+    <h1>My <em>progress</em></h1>
+
+    <div class="hello hello-big">
+      <div class="mascot" data-mascot data-start="cheer"></div>
+      <p class="bubble">Dhanu says: fill those rings, superstar!</p>
+    </div>
 
     <div class="stat-row">
-      <div class="stat stat-coral"><strong id="pToday">0</strong><span>answered today</span></div>
-      <div class="stat stat-sun"><strong id="pStreak">0</strong><span>day streak</span></div>
-      <div class="stat stat-grape"><strong id="pBest">0</strong><span>best speed score</span></div>
+      <div class="stat stat-peach"><strong id="pToday">0</strong><span>answered today</span></div>
+      <div class="stat stat-butter"><strong id="pStreak">0</strong><span>day streak</span></div>
+      <div class="stat stat-lilac"><strong id="pBest">0</strong><span>best speed score</span></div>
     </div>
 
     <div class="card">
-      <h2>My table garden</h2>
-      <p>Tap a table to practise it. The colour shows how often you got it right.</p>
+      <h2>Table by <em>table</em></h2>
+      <p>Tap a table to practise it. Each ring shows how often you got it right.</p>
       <ul class="legend">
         <li><span class="swatch level-none"></span>Not tried</li>
         <li><span class="swatch level-low"></span>Keep going (below 60%)</li>
-        <li><span class="swatch level-mid"></span>Growing (60–84%)</li>
-        <li><span class="swatch level-high"></span>Blooming (85% or more)</li>
+        <li><span class="swatch level-mid"></span>Nearly there (60–84%)</li>
+        <li><span class="swatch level-high"></span>Mastered (85% or more)</li>
       </ul>
       <div id="progressGrid" class="progress-grid"></div>
     </div>
 
-    <button type="button" id="resetBtn" class="btn btn-ghost">Clear my progress</button>
+    <button type="button" id="resetBtn" class="btn btn-line">Clear my progress</button>
   </main>
 
   <script src="../js/questions.js"></script>

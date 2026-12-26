@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Dhanu waiting for an answer (original drawing) -->
+  <defs>
+    <radialGradient id="fur" cx="45%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#a87145"/>
+      <stop offset="0.65" stop-color="#7d4f2c"/>
+      <stop offset="1" stop-color="#55331b"/>
+    </radialGradient>
+    <radialGradient id="tan" cx="50%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#fbe3b8"/>
+      <stop offset="1" stop-color="#d3a86e"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="40" cy="42" r="32" fill="url(#fur)"/>
+  <circle cx="160" cy="42" r="32" fill="url(#fur)"/>
+  <circle cx="42" cy="45" r="18" fill="#b98262"/>
+  <circle cx="158" cy="45" r="18" fill="#b98262"/>
+  <path d="M100 20C152 20 176 56 176 96c0 14 18 24 18 46 0 34-44 54-94 54S6 176 6 142c0-22 18-32 18-46 0-40 24-76 76-76z" fill="url(#fur)"/>
+  <ellipse cx="100" cy="150" rx="54" ry="40" fill="url(#tan)"/>
+
+  <ellipse cx="66" cy="102" rx="12" ry="15" fill="#17100c"/>
+  <ellipse cx="134" cy="102" rx="12" ry="15" fill="#17100c"/>
+  <circle cx="70" cy="96" r="4.5" fill="#fff"/>
+  <circle cx="138" cy="96" r="4.5" fill="#fff"/>
+
+  <path d="M79 128q21-13 42 0 2 8-11 18-10 8-20 0-13-10-11-18z" fill="#17100c"/>
+  <ellipse cx="92" cy="128" rx="7" ry="3" fill="#6d6460"/>
+  <path d="M100 148v12M76 164q24 20 48 0" fill="none" stroke="#3a2414" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

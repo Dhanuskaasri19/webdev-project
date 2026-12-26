@@ -96,7 +96,8 @@ const Sound = {
 function setUpSoundButton() {
   const button = $("#soundBtn");
   const show = () => {
-    button.textContent = Sound.isOn() ? "🔊 On" : "🔇 Off";
+    button.textContent = Sound.isOn() ? "Sound on" : "Sound off";
+    button.classList.toggle("off", !Sound.isOn());
     button.setAttribute("aria-label", Sound.isOn() ? "Turn sound off" : "Turn sound on");
   };
   button.addEventListener("click", () => {
@@ -107,8 +108,42 @@ function setUpSoundButton() {
   show();
 }
 
+// ---------- Dhanu, the mascot ----------
+// One bear for each mood, and CSS shows the right one:
+// "hello" tongue out (front screen only), "idle" waiting,
+// "cheer" star eyes (right answer), "try" sad (wrong answer).
+// The paths start from this script, so they work from the pages folder too.
+const picture = (file) => new URL(`../assets/images/${file}`, document.currentScript.src).href;
+const MASCOT = `
+<img class="hello-face" src="${picture("dhanu-wink.png")}" alt="">
+<img class="calm-face" src="${picture("dhanu-calm.svg")}" alt="">
+<img class="stars-face" src="${picture("dhanu-stars.png")}" alt="">
+<img class="sad-face" src="${picture("dhanu-sad.svg")}" alt="">`;
+
+// mood is "hello", "idle", "cheer" or "try"
+function setMood(element, mood) {
+  element.dataset.mood = "";
+  void element.offsetWidth;   // lets the same animation play again
+  element.dataset.mood = mood;
+}
+
+document.querySelectorAll("[data-mascot]").forEach((element) => {
+  element.innerHTML = MASCOT;
+  setMood(element, element.dataset.start || "idle");
+});
+
+// ---------- A small bounce when a button is tapped ----------
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button, .btn");
+  if (!button) return;
+  button.classList.remove("boing");
+  void button.offsetWidth;
+  button.classList.add("boing");
+  button.addEventListener("animationend", () => button.classList.remove("boing"), { once: true });
+}, true);
+
 function confetti(pieces = 30) {
-  const colours = ["#ffb52e", "#ff6b6b", "#14c2a8", "#6c4ce0", "#2f86e0"];
+  const colours = ["#6ee58a", "#c3a6ff", "#ff9fd6", "#ffd23f", "#6fd0ff"];
   for (let i = 0; i < pieces; i++) {
     const piece = document.createElement("span");
     piece.className = "confetti";
@@ -152,18 +187,17 @@ function setUpProgressPage() {
     Questions.ALL_TABLES.forEach((table) => {
       const data = stats[table];
       let level = "none";
-      let face = "🌰";
+      let percent = 0;
       let note = "Not tried";
       if (data && data.asked) {
-        const percent = Math.round((data.correct / data.asked) * 100);
+        percent = Math.round((data.correct / data.asked) * 100);
         level = percent >= 85 ? "high" : percent >= 60 ? "mid" : "low";
-        face = { high: "🌻", mid: "🌿", low: "🌱" }[level];
         note = `${percent}% of ${data.asked}`;
       }
       const tile = document.createElement("a");
       tile.className = `garden level-${level}`;
       tile.href = `../index.html?table=${table}`;
-      tile.innerHTML = `<span>${face}</span><strong>${table}</strong><span>${note}</span>`;
+      tile.innerHTML = `<span class="ring" style="--percent:${percent}"><strong>${table}</strong></span><span>${note}</span>`;
       grid.appendChild(tile);
     });
   };
@@ -195,7 +229,6 @@ function setUpWorksheetPage() {
       item.textContent = `${q.table} × ${q.times} = ${showAnswers ? q.answer : "______"}`;
       list.appendChild(item);
     });
-    $("#sheetPrint").disabled = questions.length === 0;
   };
 
   const newQuestions = () => {
@@ -208,10 +241,71 @@ function setUpWorksheetPage() {
   $("#sheetCount").addEventListener("change", newQuestions);
   $("#sheetNew").addEventListener("click", newQuestions);
   $("#sheetAnswers").addEventListener("change", draw);
-  $("#sheetPrint").addEventListener("click", () => window.print());
   newQuestions();
 }
 
+// ---------- Tables page: 1 to 20, up to x 12, then x 20 with Show more ----------
+function setUpTablesPage() {
+  const list = $("#tableList");
+  const picker = $("#tablePicker");
+  const hideButton = $("#hideBtn");
+  const numbers = Array.from({ length: 20 }, (_, i) => i + 1);
+
+  numbers.forEach((table) => {
+    const card = document.createElement("section");
+    card.className = "times-card";
+    card.dataset.table = table;
+    const rows = numbers.map((n) =>
+      `<li${n > 12 ? ' class="extra"' : ""}>${table} × ${n} = <button type="button" class="ans">${table * n}</button></li>`
+    ).join("");
+    // The game starts at the 2 table, so table 1 has no practise link
+    const link = table > 1
+      ? `<a class="chip no-print" href="../index.html?table=${table}">Practise</a>`
+      : "";
+    const more = `<button type="button" class="chip more-btn no-print" aria-expanded="false">Show more</button>`;
+    card.innerHTML = `<h2>Table of ${table}</h2><ul>${rows}</ul><div class="card-actions">${more}${link}</div>`;
+    list.appendChild(card);
+  });
+
+  // "All" plus one button for each table
+  ["All", ...numbers].forEach((choice) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = choice;
+    button.setAttribute("aria-pressed", choice === "All");
+    button.addEventListener("click", () => {
+      picker.querySelectorAll("button").forEach((other) => {
+        other.setAttribute("aria-pressed", other === button);
+      });
+      list.querySelectorAll(".times-card").forEach((card) => {
+        card.hidden = choice !== "All" && Number(card.dataset.table) !== choice;
+      });
+      list.classList.toggle("solo", choice !== "All");
+    });
+    picker.appendChild(button);
+  });
+
+  // Self test: hide every answer, then tap one to check it
+  hideButton.addEventListener("click", () => {
+    const hide = list.classList.toggle("hide-answers");
+    hideButton.setAttribute("aria-pressed", hide);
+    hideButton.textContent = hide ? "Show answers" : "Hide answers";
+    list.querySelectorAll(".ans.shown").forEach((answer) => answer.classList.remove("shown"));
+  });
+  list.addEventListener("click", (event) => {
+    if (event.target.classList.contains("ans")) event.target.classList.add("shown");
+    if (event.target.classList.contains("more-btn")) {
+      const open = event.target.closest(".times-card").classList.toggle("open");
+      event.target.textContent = open ? "Show less" : "Show more";
+      event.target.setAttribute("aria-expanded", open);
+    }
+  });
+
+  $("#tablesPrint").addEventListener("click", () => window.print());
+}
+
 setUpSoundButton();
+if (document.body.dataset.page === "tables") setUpTablesPage();
 if (document.body.dataset.page === "progress") setUpProgressPage();
 if (document.body.dataset.page === "worksheet") setUpWorksheetPage();
