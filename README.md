@@ -9,7 +9,7 @@ A website where children practise the 2 to 20 times tables. It has picture help 
 ## Team
 | Name | Register number | Role |
 |------|-----------------|------|
-| Dhanuskaasri P G | FILL IN | FILL IN |
+| Dhanuskaasri P G | 25bcs016 | Planning, coding, testing and deployment |
 
 ## Features
 - Choose any tables from 2 to 20
