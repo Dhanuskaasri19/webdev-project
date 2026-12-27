@@ -2,13 +2,13 @@
 
 **Category:** Education
 **Internet needed:** No, after the page has loaded
-**Team:** dhanuskaasri and 25bcs016_
+**Team:** Dhanuskaasri P G (register number 25bcs016)
 
 ## Problem
 Children learn tables by repeating them aloud, but they often do not know which facts they get wrong. Many practice apps also distract them with adverts and animations.
 
 ## Target user
-Schoolchildren aged about 7 to 12, on a phone or a school computer. Parents and teachers can print worksheets.
+Schoolchildren aged about 7 to 12, on a phone or a school computer. Parents and teachers can use the worksheets.
 
 ## Features
 **Must have**
@@ -19,7 +19,7 @@ Schoolchildren aged about 7 to 12, on a phone or a school computer. Parents and 
 5. 60-second speed round with combo points and sound
 6. Results with replay of missed questions
 7. Progress grid, today's count, streak and personal best
-8. Printable worksheet with or without answers
+8. Worksheet with or without answers
 
 **Good to have**
 - Table of the day (included)
@@ -30,7 +30,7 @@ Schoolchildren aged about 7 to 12, on a phone or a school computer. Parents and 
 - Login, database, sharing progress between devices
 
 ## Screens
-Home, Drill and Results are sections of `index.html`. Progress and Worksheet are in `pages/`.
+Home, Drill and Results are sections of `index.html`. Progress, Tables and Worksheet are in `pages/`.
 
 ## Data model (localStorage)
 - `tables:stats`: `{ "7": { "asked": 40, "correct": 33 }, "2026-12-25": { "asked": 20, "correct": 18 } }`
@@ -41,11 +41,11 @@ Home, Drill and Results are sections of `index.html`. Progress and Worksheet are
 None. The app reads one local file, `data/seed.json`, for its messages.
 
 ## Task split
-_Add who does what._
+Dhanuskaasri P G (25bcs016): planning, coding, testing and deployment.
 
 ## Risks
 | Risk | Plan |
 | --- | --- |
 | Only two days | Finish must-have features first |
 | Browser data is cleared | Tell users that progress stays on this device |
-| Printing differs by browser | Test in Chrome and Firefox |
+| Pages look different in different browsers | Test in Chrome and Firefox |
