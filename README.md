@@ -1,6 +1,6 @@
 # Multiplication Table Trainer
 
-A website where children practise the 2 to 20 times tables. It has picture help after every answer, a 60-second speed round, progress tracking and printable worksheets. Category: Education. It works without internet after the page has loaded.
+A website where children practise the 2 to 20 times tables. It has picture help after every answer, a 60-second speed round, progress tracking and practice worksheets. Category: Education. It works without internet after the page has loaded.
 
 ## Live links
 - Netlify (main): https://multiplicationtable-trainer.netlify.app/
@@ -19,7 +19,7 @@ A website where children practise the 2 to 20 times tables. It has picture help 
 - 60-second speed round with combo points and sound
 - Results screen that replays the missed questions
 - Progress page with today's count, streak, personal best and a ring for each table
-- Tables page and a printable worksheet with or without answers
+- Tables page, and a worksheet page that makes practice questions with or without answers
 - Mascot "Dhanu" shows different moods for right and wrong answers
 
 ## Folder structure
