@@ -2,7 +2,7 @@
 
 **Category:** Education
 **Internet needed:** No, after the page has loaded
-**Team:** _add names and register numbers_
+**Team:** dhanuskaasri and 25bcs016_
 
 ## Problem
 Children learn tables by repeating them aloud, but they often do not know which facts they get wrong. Many practice apps also distract them with adverts and animations.
