@@ -52,8 +52,8 @@ Progress is saved in the browser with localStorage:
 - `tables:sound` - sound on or off
 
 ## Fonts and images
-- Font: Baloo 2, SIL Open Font License (`assets/fonts/license.txt`)
-- Mascot images `dhanu-*`: FILL IN (who made them and how)
-- Mascot images `dhanu-*`: downloaded from Google Images (original website: FILL IN). Not drawn by me.
+- - Font: Baloo 2, SIL Open Font License (`assets/fonts/license.txt`)
+- Mascot images `dhanu-*`: downloaded from Google Images (original website not recorded). Not drawn by me.
+- .
 ## Declaration
 I used Claude, an AI assistant, to help plan the project and to write and explain the code. I have read the code and I can explain it. The Baloo 2 font is credited above. I did not copy code from any other source.
