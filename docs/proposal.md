@@ -1,7 +1,7 @@
 # Project proposal: Multiplication Table Trainer
 
 **Category:** Education
-**Internet needed:** No, after the page has loaded
+****Internet needed:** Only to open the site. The game works offline once the home page has loaded:** No, after the page has loaded
 **Team:** Dhanuskaasri P G (register number 25bcs016)
 
 ## Problem
