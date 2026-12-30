@@ -157,16 +157,31 @@ function setUpProgressPage() {
 function setUpWorksheetPage() {
   const selected = new Set([2, 3, 4, 5]);
   let questions = [];
+  let checked = false; // true after "Check my answers", so one sheet is counted only once
 
-  const draw = () => {
+  // Shows the sheet with boxes to type in, or with the answers filled in
+  const showView = () => {
     const showAnswers = $("#sheetAnswers").checked;
+    $("#sheet").classList.toggle("answers-on", showAnswers);
+    $("#sheetActions").hidden = showAnswers;
+  };
+
+  // Draws the questions. Every line has a box to type in and its answer (hidden until needed)
+  const draw = () => {
     const list = $("#sheetList");
     list.innerHTML = "";
+    checked = false;
+    $("#sheetScore").textContent = "______";
+    $("#sheetResult").textContent = "";
+
     questions.forEach((q) => {
       const item = document.createElement("li");
-      item.textContent = `${q.table} × ${q.times} = ${showAnswers ? q.answer : "______"}`;
+      item.innerHTML = `<span class="sum">${q.table} × ${q.times} =</span> ` +
+        `<input class="sheet-input" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Answer for ${q.table} times ${q.times}"> ` +
+        `<span class="mark"></span><span class="print-answer">${q.answer}</span>`;
       list.appendChild(item);
     });
+    showView();
   };
 
   const newQuestions = () => {
@@ -175,10 +190,85 @@ function setUpWorksheetPage() {
     draw();
   };
 
+  // Marks every answer, shows the score and saves the result in the progress
+  const check = () => {
+    if (checked) return;
+    if (!questions.length) {
+      $("#sheetResult").textContent = "Choose at least one table first.";
+      return;
+    }
+    const inputs = [...document.querySelectorAll(".sheet-input")];
+    let right = 0;
+    let blank = 0;
+    inputs.forEach((input, i) => {
+      const q = questions[i];
+      const mark = input.parentElement.querySelector(".mark");
+      const text = input.value.trim();
+      input.readOnly = true;
+      if (text === "") {
+        blank++;
+        mark.textContent = `(${q.answer})`;
+        mark.className = "mark blank";
+        return;
+      }
+      const isRight = /^\d+$/.test(text) && Number(text) === q.answer;
+      Store.record(q.table, isRight);
+      if (isRight) {
+        right++;
+        mark.textContent = "✓";
+        mark.className = "mark good";
+      } else {
+        mark.textContent = `✗ ${q.answer}`;
+        mark.className = "mark bad";
+      }
+    });
+    checked = true;
+
+    const answered = inputs.length - blank;
+    $("#sheetScore").textContent = `${right} / ${questions.length}`;
+    $("#sheetResult").textContent = blank
+      ? `You got ${right} right out of ${answered} answered. ${blank} left blank.`
+      : `You got ${right} out of ${questions.length} right!`;
+    if (right === questions.length) {
+      confetti(80);
+      Sound.play("win");
+    }
+  };
+
+  // Prints the sheet with only the questions, or with the answers filled in.
+  // The page goes back to normal when the print window closes.
+  const printSheet = (withAnswers) => {
+    const sheet = $("#sheet");
+    const before = sheet.className;
+    sheet.classList.toggle("answers-on", withAnswers);
+    sheet.classList.toggle("questions-only", !withAnswers);
+    window.addEventListener("afterprint", () => { sheet.className = before; }, { once: true });
+    window.print();
+  };
+
   makeTableButtons($("#sheetTables"), selected, newQuestions);
   $("#sheetCount").addEventListener("change", newQuestions);
   $("#sheetNew").addEventListener("click", newQuestions);
-  $("#sheetAnswers").addEventListener("change", draw);
+  $("#sheetAnswers").addEventListener("change", showView);
+  $("#sheetCheck").addEventListener("click", check);
+  $("#sheetClear").addEventListener("click", () => {
+    draw();
+    const first = document.querySelector(".sheet-input");
+    if (first) first.focus();
+  });
+  $("#printQuestions").addEventListener("click", () => printSheet(false));
+  $("#printAnswers").addEventListener("click", () => printSheet(true));
+
+  // Enter jumps to the next box, so a child can type without using the mouse
+  $("#sheetList").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || !event.target.classList.contains("sheet-input")) return;
+    event.preventDefault();
+    const boxes = [...document.querySelectorAll(".sheet-input")];
+    const next = boxes[boxes.indexOf(event.target) + 1];
+    if (next) next.focus();
+    else $("#sheetCheck").focus();
+  });
+
   newQuestions();
 }
 

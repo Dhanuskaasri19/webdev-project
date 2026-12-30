@@ -49,7 +49,7 @@
   .stat-row { gap: 8px; }
   .stat strong { font-size: 2rem; }
   .sheet { padding: 16px; }
-  .sheet ol { columns: 2; column-gap: 28px; }
+  .sheet ol { columns: 1; }
 
   .table-list { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
   .times-card { padding: 7px; }
@@ -69,4 +69,17 @@
   .times-card { box-shadow: none; border: 1px solid #999; border-radius: 6px; padding: 6px; break-inside: avoid; }
   .times-card h2 { font-size: 13pt; margin-bottom: 4px; padding: 0; border: 0; }
   .hide-answers .ans:not(.shown)::after { content: "____"; font-size: 10pt; }
+}
+
+/* ===== Progress card on phones, and printing the card and the report ===== */
+@media (max-width: 600px) {
+  .cert-stats { grid-template-columns: repeat(2, 1fr); }
+  .report-table th, .report-table td { padding: 4px 6px; font-size: 0.95rem; }
+}
+
+@media print {
+  .certificate { box-shadow: none; break-inside: avoid; }
+  .cert-stats { grid-template-columns: repeat(4, 1fr); }
+  .cert-stats li, .stat, .report-table th, .advice { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .card { box-shadow: none; break-inside: avoid; }
 }

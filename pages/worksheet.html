@@ -23,6 +23,7 @@
   <main>
     <div class="no-print">
       <h1>Make a <em>worksheet</em></h1>
+      <p>Type your answers in the boxes, then press <strong>Check my answers</strong>. Or print the sheet with only the questions, or with the answers.</p>
       <div class="card">
         <h2>Tables to include</h2>
         <div id="sheetTables" class="table-grid"></div>
@@ -34,16 +35,27 @@
               <option value="60">60</option>
             </select>
           </label>
-          <label><input type="checkbox" id="sheetAnswers"> Show answers</label>
+          <label><input type="checkbox" id="sheetAnswers"> Show answers on screen</label>
           <button type="button" id="sheetNew" class="btn btn-line">New questions</button>
         </div>
       </div>
     </div>
 
-    <div class="sheet">
+    <div class="sheet" id="sheet">
       <h2>Multiplication practice</h2>
-      <p class="sheet-info"><span>Name: ______________________</span><span>Date: ____________</span><span>Score: ______</span></p>
+      <p class="sheet-info"><span>Name: ______________________</span><span>Date: ____________</span><span>Score: <strong id="sheetScore">______</strong></span></p>
       <ol id="sheetList"></ol>
+    </div>
+
+    <div class="row no-print" id="sheetActions">
+      <button type="button" id="sheetCheck" class="btn btn-dark">Check my answers</button>
+      <button type="button" id="sheetClear" class="btn btn-line">Clear my answers</button>
+    </div>
+    <p id="sheetResult" class="sheet-result no-print" aria-live="polite"></p>
+
+    <div class="row no-print">
+      <button type="button" id="printQuestions" class="btn btn-butter">Print questions only</button>
+      <button type="button" id="printAnswers" class="btn btn-lilac">Print with answers</button>
     </div>
   </main>
 

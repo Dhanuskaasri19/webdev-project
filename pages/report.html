@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practice report for parents and teachers: answers, accuracy and the tables that need work.">
+  <title>Report for Parents and Teachers | Table Trainer</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="report">
+  <header class="topbar">
+    <a class="logo" href="../index.html"><img src="../assets/icons/favicon.svg" alt="" width="32" height="32">Table Trainer</a>
+    <nav>
+      <a href="../index.html">Play</a>
+      <a href="tables.html">Tables</a>
+      <a href="progress.html">Progress</a>
+      <a href="worksheet.html">Worksheet</a>
+    </nav>
+    <button type="button" id="soundBtn" class="sound-btn"></button>
+  </header>
+
+  <main>
+    <h1 id="reportTitle">Practice report</h1>
+    <p>For parents and teachers. This report is made from the practice saved in this browser.</p>
+
+    <div class="stat-row">
+      <div class="stat stat-peach"><strong id="rAnswered">0</strong><span>questions answered</span></div>
+      <div class="stat stat-butter"><strong id="rAccuracy">-</strong><span>answered right</span></div>
+      <div class="stat stat-lilac"><strong id="rTried">0</strong><span>tables tried</span></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat stat-butter"><strong id="rMastered">0</strong><span>tables mastered</span></div>
+      <div class="stat stat-lilac"><strong id="rStreak">0</strong><span>day streak</span></div>
+      <div class="stat stat-peach"><strong id="rSpeed">0</strong><span>best speed score</span></div>
+    </div>
+    <p>Last practised: <strong id="rLast">Not yet</strong></p>
+    <p class="advice" id="advice"></p>
+
+    <div class="card">
+      <table class="report-table">
+        <caption>Table by table</caption>
+        <thead>
+          <tr><th scope="col">Table</th><th scope="col">Answered</th><th scope="col">Right</th><th scope="col">Level</th></tr>
+        </thead>
+        <tbody id="tableRows"></tbody>
+      </table>
+      <p id="untried"></p>
+    </div>
+
+    <div class="card">
+      <table class="report-table">
+        <caption>Last 7 days</caption>
+        <thead>
+          <tr><th scope="col">Day</th><th scope="col">Answered</th><th scope="col">Right</th></tr>
+        </thead>
+        <tbody id="dayRows"></tbody>
+      </table>
+    </div>
+
+    <div class="row no-print">
+      <button type="button" id="printBtn" class="btn btn-dark">Print this report</button>
+      <a class="btn btn-line" href="progress.html">Back to progress</a>
+    </div>
+  </main>
+
+  <script src="../js/questions.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/report.js"></script>
+</body>
+</html>

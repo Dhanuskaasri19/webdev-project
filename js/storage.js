@@ -58,5 +58,40 @@ const Store = {
     const best = this.best();
     const alive = best.lastPracticed === this.dayKey() || best.lastPracticed === this.dayKey(-1);
     return alive ? best.streakDays : 0;
+  },
+
+  // The table with the lowest score, but only if it is not perfect and has 3 or more answers.
+  // Gives 0 when there is no such table yet.
+  weakestTable() {
+    const stats = this.stats();
+    let weakest = 0;
+    let lowest = 100;
+    Object.keys(stats).forEach((key) => {
+      if (!/^\d+$/.test(key)) return; // skip the day entries like "2026-12-26"
+      const data = stats[key];
+      if (data.asked < 3) return;
+      const percent = (data.correct / data.asked) * 100;
+      if (percent < lowest) {
+        lowest = percent;
+        weakest = Number(key);
+      }
+    });
+    return weakest;
+  },
+
+  // Totals for all tables together: answers, correct answers, tables tried, tables mastered
+  totals() {
+    const stats = this.stats();
+    const result = { asked: 0, correct: 0, tried: 0, mastered: 0 };
+    Object.keys(stats).forEach((key) => {
+      if (!/^\d+$/.test(key)) return; // skip the day entries
+      const data = stats[key];
+      if (!data.asked) return;
+      result.asked += data.asked;
+      result.correct += data.correct;
+      result.tried++;
+      if (data.correct / data.asked >= 0.85) result.mastered++;
+    });
+    return result;
   }
 };

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Print a certificate-style progress card for the times tables.">
+  <title>My Progress Card | Table Trainer</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="card">
+  <header class="topbar">
+    <a class="logo" href="../index.html"><img src="../assets/icons/favicon.svg" alt="" width="32" height="32">Table Trainer</a>
+    <nav>
+      <a href="../index.html">Play</a>
+      <a href="tables.html">Tables</a>
+      <a href="progress.html">Progress</a>
+      <a href="worksheet.html">Worksheet</a>
+    </nav>
+    <button type="button" id="soundBtn" class="sound-btn"></button>
+  </header>
+
+  <main>
+    <h1>My progress <em>card</em></h1>
+
+    <div class="card no-print">
+      <label for="childName">Type your name, then print your card.</label>
+      <input id="childName" class="name-input" type="text" maxlength="30" autocomplete="off" placeholder="Your name">
+      <div class="row">
+        <button type="button" id="printBtn" class="btn btn-dark">Print my card</button>
+        <a class="btn btn-line" href="progress.html">Back to progress</a>
+      </div>
+    </div>
+
+    <section class="certificate" aria-label="Progress card">
+      <p class="cert-small">Table Trainer</p>
+      <h2 class="cert-title">Certificate of practice</h2>
+      <p>This card is proudly given to</p>
+      <p class="cert-name" id="certName"></p>
+      <p>for practising the times tables.</p>
+      <ul class="cert-stats">
+        <li><strong id="certAnswered">0</strong><span>questions answered</span></li>
+        <li><strong id="certMastered">0</strong><span>tables mastered</span></li>
+        <li><strong id="certStreak">0</strong><span>day streak</span></li>
+        <li><strong id="certSpeed">0</strong><span>best speed score</span></li>
+      </ul>
+      <p class="cert-date">Date: <span id="certDate"></span></p>
+    </section>
+  </main>
+
+  <script src="../js/questions.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/report.js"></script>
+</body>
+</html>

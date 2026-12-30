@@ -94,6 +94,8 @@ function showQuestion() {
   const q = game.questions[game.index];
   const typing = game.mode === "practice" && answerMode === "type";
   game.locked = false;
+  game.solved = false;   // becomes true when this question is answered right
+  game.advance = null;   // moves on to the next question (set when answered right)
 
   if (game.mode === "practice") {
     $("#meterFill").style.width = `${(game.index / game.questions.length) * 100}%`;
@@ -178,6 +180,22 @@ function whenRight(q) {
   $("#feedback").textContent = Questions.pick(messages.praise);
   showCombo();
   if (game.combo > 0 && game.combo % 5 === 0) confetti();
+  game.solved = true;
+
+  // Practice round with sound on: say the whole sum aloud, then go to the next question.
+  // The speed round stays quick, so it does not talk.
+  if (game.mode === "practice" && Sound.isOn() && "speechSynthesis" in window) {
+    const current = game;
+    let moved = false;
+    game.advance = () => {
+      if (moved || game !== current) return;
+      moved = true;
+      nextQuestion();
+    };
+    later(game.advance, 4000); // in case the browser never says it has finished talking
+    readQuestion();
+    return;
+  }
   later(nextQuestion, game.mode === "speed" ? 350 : 1100);
 }
 
@@ -347,9 +365,13 @@ function setUpHome() {
     });
   });
 
-  const today = Questions.tableOfDay();
+  // Table of the day: the table you are weakest at.
+  // If nothing is tried yet, it is a new table each day.
+  const weakest = Store.weakestTable();
+  const today = weakest || Questions.tableOfDay();
+  const multiples = [1, 2, 3, 4, 5].map((n) => today * n).join(", ") + " …";
   $("#dayTitle").textContent = `Table of ${today}`;
-  $("#dayLine").textContent = [1, 2, 3, 4, 5].map((n) => today * n).join(", ") + " …";
+  $("#dayLine").textContent = weakest ? `Needs practice: ${multiples}` : multiples;
   $("#dayBtn").addEventListener("click", () => practiseTable(today));
 
   $("#practiceBtn").addEventListener("click", () => startGame("practice"));
@@ -379,6 +401,29 @@ document.addEventListener("keydown", (event) => {
   const button = document.querySelectorAll(".option")[Number(event.key) - 1];
   if (button && !$("#options").hidden) button.click();
 });
+
+// ---------- Read the question aloud (Web Speech API) ----------
+function readQuestion() {
+  if (!game) return;
+  const q = game.questions[game.index];
+  // After a right answer, say the answer too. Before that, say only the question.
+  const words = game.solved ? `${q.table} times ${q.times} is ${q.answer}` : `${q.table} times ${q.times}`;
+  speechSynthesis.cancel(); // stop anything still being read
+  const speech = new SpeechSynthesisUtterance(words);
+  speech.rate = 0.85; // a little slower for children
+  if (game.advance) speech.onend = game.advance; // go to the next question when finished talking
+  speechSynthesis.speak(speech);
+}
+
+if ("speechSynthesis" in window) {
+  $("#speakBtn").addEventListener("click", readQuestion);
+  document.addEventListener("keydown", (event) => {
+    const typing = event.target === $("#typeInput");
+    if (event.key.toLowerCase() === "r" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) readQuestion();
+  });
+} else {
+  $("#speakBtn").hidden = true; // this browser cannot talk
+}
 
 setUpHome();
 showHome();
